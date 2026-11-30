@@ -1,3 +1,7 @@
+## 2026-11-30
+
+- **13:35 PST** | **Locked ep14 vs R2 is the relabeling step** | Mohamed was right: the earlier ep14 AGGC/SICAP table was `round2_ep14ref` (corrected labels), not the original-mask locked checkpoint | Locked ep14 (`epoch_014_cancer_0.3885.pth`) finished SICAP, S1/S2/S3 Test, and S1/S2 Train. First relabeling (locked → R2) raises paired wF1 on every finished split (S3 Test specimen +0.100, CI 0.080–0.126). Extra round R2 → R3 is inconsistent (R2 higher on S1 and S3, R3 higher on S2 and SICAP). S3 G5 stays ~0.03. Missed G5 is already 0 in these CSVs. S3 Train was preempted on H200 at 48/144; restarted on L40S **6874564**. R3 PANDA+ benign Dice **0.717** (job **6690548** died only in the summary step; the class CSV is written). JSON: `outputs/evaluation/aggc2022/bootstrap/locked_ep14_vs_r2_r3.json`.
+
 ## 2026-11-23
 
 - **09:08 PST** | **S3 Train moved to preemptable H200** | L40S wave is 352G; normal GPU QOS is 512G so S3 Train could not start beside it | Cancelled pending L40S **6690547**. **6690549** RUNNING on H200 `cp096`, 192G, `ALLOW_H200=1`, same dir `locked_ep14_s3_train_maps_raw`. Preemptable: a higher-priority job can kill it and it restarts from slide 1. The four L40S jobs stay as they are.
