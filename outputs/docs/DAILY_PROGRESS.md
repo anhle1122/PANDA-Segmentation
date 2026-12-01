@@ -1,5 +1,6 @@
 ## 2026-11-30
 
+- **20:26 PST** | **Wider Normal-closing sweep, four models** | Train wF1 was still rising at radius 12, the last value in the old grid | CPU jobs **6876156** R3, **6876157** R2, **6876158** ep57, **6876159** locked ep14. Radii `0,1,2,3,5,8,12,16,24,32,48,64,96`. Radius locked on Train, applied once to Test. Locked ep14 excludes Subset3 Train (GPU **6874564** still writing those maps; 51/144). Official score stays radius 0.
 - **13:35 PST** | **Locked ep14 vs R2 is the relabeling step** | Mohamed was right: the earlier ep14 AGGC/SICAP table was `round2_ep14ref` (corrected labels), not the original-mask locked checkpoint | Locked ep14 (`epoch_014_cancer_0.3885.pth`) finished SICAP, S1/S2/S3 Test, and S1/S2 Train. First relabeling (locked → R2) raises paired wF1 on every finished split (S3 Test specimen +0.100, CI 0.080–0.126). Extra round R2 → R3 is inconsistent (R2 higher on S1 and S3, R3 higher on S2 and SICAP). S3 G5 stays ~0.03. Missed G5 is already 0 in these CSVs. S3 Train was preempted on H200 at 48/144; restarted on L40S **6874564**. R3 PANDA+ benign Dice **0.717** (job **6690548** died only in the summary step; the class CSV is written). JSON: `outputs/evaluation/aggc2022/bootstrap/locked_ep14_vs_r2_r3.json`.
 
 ## 2026-11-23
