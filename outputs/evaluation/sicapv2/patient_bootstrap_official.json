@@ -1,0 +1,77 @@
+{
+  "unit": "patient",
+  "n_boot": 10000,
+  "seed": 0,
+  "note": "Official SICAP Test. Later minus earlier. Cancer Dice is the mean of G3/G4/G5.",
+  "steps": {
+    "ep57_to_locked": {
+      "n_patients": 21,
+      "earlier_cancer": 0.3472844636315546,
+      "later_cancer": 0.3449151683926377,
+      "earlier_nc_to_cancer": 0.39551249926430126,
+      "later_nc_to_cancer": 0.48887058223902263,
+      "cancer": {
+        "diff": -0.0023692952389168798,
+        "ci95": [
+          -0.013311410032907898,
+          0.014147581174822906
+        ],
+        "excludes_0": false
+      },
+      "nc_to_cancer": {
+        "diff": 0.09335808297472137,
+        "ci95": [
+          0.06866922923818611,
+          0.12567400464678008
+        ],
+        "excludes_0": true
+      }
+    },
+    "locked_to_r2": {
+      "n_patients": 21,
+      "earlier_cancer": 0.3449151683926377,
+      "later_cancer": 0.3461617875535519,
+      "earlier_nc_to_cancer": 0.48887058223902263,
+      "later_nc_to_cancer": 0.6549209738749727,
+      "cancer": {
+        "diff": 0.0012466191609142308,
+        "ci95": [
+          -0.02635340344785765,
+          0.027302298934023052
+        ],
+        "excludes_0": false
+      },
+      "nc_to_cancer": {
+        "diff": 0.1660503916359501,
+        "ci95": [
+          0.07989036882788138,
+          0.27515369075392115
+        ],
+        "excludes_0": true
+      }
+    },
+    "r2_to_r3": {
+      "n_patients": 21,
+      "earlier_cancer": 0.3461617875535519,
+      "later_cancer": 0.3816366883486855,
+      "earlier_nc_to_cancer": 0.6549209738749727,
+      "later_nc_to_cancer": 0.4962875119183874,
+      "cancer": {
+        "diff": 0.0354749007951336,
+        "ci95": [
+          0.003219788161141263,
+          0.07181114473224325
+        ],
+        "excludes_0": true
+      },
+      "nc_to_cancer": {
+        "diff": -0.15863346195658534,
+        "ci95": [
+          -0.18273282145993958,
+          -0.11977466771911663
+        ],
+        "excludes_0": true
+      }
+    }
+  }
+}
