@@ -102,12 +102,18 @@ def main() -> None:
                    help="Dirs with *_pred.npy / *_gt.npy (Train groups)")
     p.add_argument("--test-maps", type=Path, nargs="+", required=True)
     p.add_argument("--radii", default="0,1,2,3,5,8,12")
+    p.add_argument("--apply-radius", type=int, default=None,
+                   help="Skip the Train sweep and score Test at this radius plus radius 0")
     p.add_argument("--out", type=Path, required=True)
     args = p.parse_args()
     radii = [int(x) for x in args.radii.split(",") if x.strip()]
 
     train_sweep = []
     best_r, best_score = 0, -1.0
+    if args.apply_radius is not None:
+        best_r = int(args.apply_radius)
+        print(f"APPLY radius={best_r} (Train sweep skipped)", flush=True)
+        radii = []
     for r in radii:
         # pool train maps across dirs by scoring each and micro-pooling CMs would
         # need merge; here average pooled weighted_f1 across train dirs.

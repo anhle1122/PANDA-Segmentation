@@ -54,10 +54,16 @@ case "${MODEL}" in
     ;;
 esac
 
-echo "=== $(date) | Normal closing wide | MODEL=${MODEL} radii=${RADII} ==="
+APPLY=()
+if [[ -n "${APPLY_RADIUS:-}" ]]; then
+  APPLY=(--apply-radius "${APPLY_RADIUS}")
+  OUT="${OUT%.json}_r${APPLY_RADIUS}.json"
+fi
+echo "=== $(date) | Normal closing wide | MODEL=${MODEL} radii=${RADII} apply=${APPLY_RADIUS:-sweep} ==="
 python -u "${PANDA_PROJECT}/scripts/aggc_normal_closing_postproc.py" \
   --train-maps ${TRAIN} \
   --test-maps ${TEST} \
   --radii "${RADII}" \
+  "${APPLY[@]}" \
   --out "${OUT}"
 echo "=== OK $(date) | ${OUT} ==="

@@ -1,3 +1,7 @@
+## 2026-12-03
+
+- **20:40 PST** | **Normal closing: locked done, three sweeps timed out on radius 96** | Train curve already peaks at radius 24 for R3, R2, and ep57; radius 96 is worse and was only half-scored on Subset3 Train when the 2-day limit hit | Locked ep14 **6876159** finished. Radius **32** from S1+S2 Train only. Test Normal Dice 0.428→0.782 (S1), 0.471→0.823 (S2), 0.406→0.689 (S3). R3/R2/ep57 Test apply at radius 24 resubmitted **6984887–6984889**. Locked S3 Train GPU **6874564** completed 144/144 on Dec 1; it was not in the radius lock.
+
 ## 2026-11-30
 
 - **20:26 PST** | **Wider Normal-closing sweep, four models** | Train wF1 was still rising at radius 12, the last value in the old grid | CPU jobs **6876156** R3, **6876157** R2, **6876158** ep57, **6876159** locked ep14. Radii `0,1,2,3,5,8,12,16,24,32,48,64,96`. Radius locked on Train, applied once to Test. Locked ep14 excludes Subset3 Train (GPU **6874564** still writing those maps; 51/144). Official score stays radius 0.
