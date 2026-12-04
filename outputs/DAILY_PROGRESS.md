@@ -1,5 +1,6 @@
 ## 2026-12-03
 
+- **21:32 PST** | **Mohamed paper list: answers plus the missing runs** | He said report relabeling helps, keep R3 because it was picked on PANDA+, and fill SICAP patient bootstrap, R3 ISUP, PANDA+ slide bootstrap, the 95-slide PANDA val count, AGGC false cancer, one closing radius, and G5 CIs | S3 Train confirms locked→R2 +0.085 (0.073 to 0.096). R2 epoch-1 val cancer is 0.246, so it did not start from locked ep14. Radius 24 Test jobs **6985041–6985044** (R3, R2, ep57, locked). G5 tissue AUC CI: S1 0.932 (0.833 to 1.000), S2 1.000 (1.000 to 1.000, 3 G5 slides), S3 0.760 (0.607 to 0.872, 12 specimens). Paper note: `outputs/SCORECARD/PAPER_DECISIONS.md`.
 - **20:40 PST** | **Normal closing: locked done, three sweeps timed out on radius 96** | Train curve already peaks at radius 24 for R3, R2, and ep57; radius 96 is worse and was only half-scored on Subset3 Train when the 2-day limit hit | Locked ep14 **6876159** finished. Radius **32** from S1+S2 Train only. Test Normal Dice 0.428→0.782 (S1), 0.471→0.823 (S2), 0.406→0.689 (S3). R3/R2/ep57 Test apply at radius 24 resubmitted **6984887–6984889**. Locked S3 Train GPU **6874564** completed 144/144 on Dec 1; it was not in the radius lock.
 
 ## 2026-11-30

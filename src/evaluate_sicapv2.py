@@ -249,6 +249,7 @@ def eval_named_split(
     cm = np.zeros((6, 6), dtype=np.int64)
     n_pix = 0
     counts_by_slide: dict[str, np.ndarray] = {}
+    cm_by_slide: dict[str, np.ndarray] = {}
     for images, masks, stems in loader:
         pred = predict_batch(
             model, images, scale_factor=scale_factor, amp=amp, device=device
@@ -259,6 +260,9 @@ def eval_named_split(
         remapped = remap_panda_pred(pred)
         for i, stem in enumerate(stems):
             sid = slide_id_from_patch(str(stem))
+            if sid not in cm_by_slide:
+                cm_by_slide[sid] = np.zeros((6, 6), dtype=np.int64)
+            accumulate_sicap_cm(cm_by_slide[sid], pred[i], gt[i])
             flat = np.asarray(remapped[i]).ravel().astype(np.int64)
             flat = np.clip(flat, 0, 5)
             hist = np.bincount(flat, minlength=6).astype(np.int64)
@@ -280,6 +284,7 @@ def eval_named_split(
             for t in SICAP_CLASSES
             for p in SICAP_CLASSES
         },
+        "cm_by_slide": {sid: mat.reshape(-1).astype(int).tolist() for sid, mat in cm_by_slide.items()},
     }
     if isup_gt is not None:
         isup = slide_isup_from_counts(
@@ -377,6 +382,7 @@ def main() -> None:
     isup_gt = load_isup_by_slide(root)
     rows = []
     all_isup_slides: list[dict] = []
+    cm_by_slide: dict[str, list[int]] = {}
     if args.partition == "official":
         print("=== official partition/Test/Test.xlsx ===", flush=True)
         row = eval_named_split(
@@ -392,6 +398,7 @@ def main() -> None:
             isup_gt=isup_gt,
             min_area_pct=args.min_area_pct,
         )
+        cm_by_slide.update(row.pop("cm_by_slide", {}))
         rows.append(row)
         all_isup_slides.extend(
             {**s, "fold": "official"} for s in row.pop("isup_per_slide", [])
@@ -421,6 +428,7 @@ def main() -> None:
                 isup_gt=isup_gt,
                 min_area_pct=args.min_area_pct,
             )
+            row.pop("cm_by_slide", None)
             rows.append(row)
             all_isup_slides.extend(
                 {**s, "fold": fold} for s in row.pop("isup_per_slide", [])
@@ -493,6 +501,22 @@ def main() -> None:
         w.writeheader()
         for r in rows:
             w.writerow({k: r.get(k, "") for k in w.fieldnames})
+    if cm_by_slide:
+        wsi = pd.read_excel(root / "wsi_labels.xlsx")
+        patient_of = {
+            str(r.slide_id): str(r.patient_id) for r in wsi.itertuples(index=False)
+        }
+        cm_path = out_dir / "sicapv2_per_slide_cm.csv"
+        with cm_path.open("w", newline="") as f:
+            fields = ["slide_id", "patient_id"] + [f"c{i}" for i in range(36)]
+            w = csv.DictWriter(f, fieldnames=fields)
+            w.writeheader()
+            for sid in sorted(cm_by_slide):
+                flat = cm_by_slide[sid]
+                rec = {"slide_id": sid, "patient_id": patient_of.get(sid, "")}
+                rec.update({f"c{i}": int(flat[i]) for i in range(36)})
+                w.writerow(rec)
+        print(f"wrote {cm_path} slides={len(cm_by_slide)}", flush=True)
     if all_isup_slides:
         with (out_dir / "sicapv2_slide_isup.csv").open("w", newline="") as f:
             fields = [
