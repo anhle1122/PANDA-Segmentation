@@ -1,3 +1,7 @@
+## 2026-12-06
+
+- **11:21 PST** | **Mohamed's list is complete; radius 24 and the 95-slide count are in** | Both finished the night of Dec 3 and had not been written up | Radius 24 Test, official → closed wF1: R3 0.609/0.655, 0.533/0.583, 0.539/0.573 (S1/S2/S3). R2 0.620/0.658, 0.518/0.568, 0.573/0.601. ep57 0.494/0.537, 0.470/0.520, 0.437/0.472. Locked 0.531/0.580, 0.444/0.499, 0.475/0.514. G3/G4/G5 unchanged. JSON under `outputs/evaluation/aggc2022/normal_closing/*_r24.json`. R2 PANDA val benign slides **95/95** called cancer (`.../round2_ep14ref/ep014/panda_isup.csv`). Locked was already 95/95. R3 is 65/95.
+
 ## 2026-12-03
 
 - **21:40 PST** | **SICAP patient bootstrap and PANDA+ slide bootstrap are in** | Mohamed asked for these intervals before the freeze | SICAP official, 21 patients: cancer Dice locked→R2 +0.001 (−0.026 to +0.027); R2→R3 +0.035 (+0.003 to +0.072). False cancer locked→R2 +16.6 pp, then R2→R3 −15.9 pp. R3 ISUP **12/31**. PANDA+ pooled cancer Dice 0.642 / 0.702 / 0.721 (all 48) and 0.597 / 0.674 / 0.712 (clean 30). Slide-mean paired bootstrap is lower because each slide counts once: all 48 locked→R2 +0.060 (0.020 to 0.102), R2→R3 −0.025 (−0.063 to +0.007). JSON: `outputs/evaluation/sicapv2/patient_bootstrap_official.json`, `outputs/evaluation/panda_plus_paired_bootstrap.json`. R2 PANDA val **6985071** still running. Radius 24 **6985041–6985044** still running.
