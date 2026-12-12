@@ -1,3 +1,7 @@
+## 2026-12-12
+
+- **10:20 PST** | **Direct locked ep14 → R3, plus the ep57 LoRA-weight check** | Omar: the paper model vs its matched original-mask model, without adding the two stepwise intervals; call ep57→locked training configuration; ISUP for all four models; benign tissue fractions; G5 counts instead of the S2 AUC interval | AGGC paired wF1, all six intervals above 0 (Test +0.067 / +0.091 / +0.058, Train +0.061 / +0.089 / +0.061). SICAP cancer +0.037 (0.000 to 0.071); false cancer +0.7 pp and the interval includes 0. PANDA+ slide mean +0.035 (all 48) and +0.040 (clean 30). ep57 `lora_B` is not zero (24 tensors, max abs 0.106): the resume at epoch 37 trained it; epochs 1–36 did not. Note: `outputs/SCORECARD/PAPER_DECISIONS.md`. ep57 PANDA val ISUP is **7043005** on L40S. The other three models are already in the ISUP table.
+
 ## 2026-12-06
 
 - **11:21 PST** | **Mohamed's list is complete; radius 24 and the 95-slide count are in** | Both finished the night of Dec 3 and had not been written up | Radius 24 Test, official → closed wF1: R3 0.609/0.655, 0.533/0.583, 0.539/0.573 (S1/S2/S3). R2 0.620/0.658, 0.518/0.568, 0.573/0.601. ep57 0.494/0.537, 0.470/0.520, 0.437/0.472. Locked 0.531/0.580, 0.444/0.499, 0.475/0.514. G3/G4/G5 unchanged. JSON under `outputs/evaluation/aggc2022/normal_closing/*_r24.json`. R2 PANDA val benign slides **95/95** called cancer (`.../round2_ep14ref/ep014/panda_isup.csv`). Locked was already 95/95. R3 is 65/95.
