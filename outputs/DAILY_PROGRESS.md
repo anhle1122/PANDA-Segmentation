@@ -1,3 +1,7 @@
+## 2026-12-17
+
+- **09:10 PST** | **G5 cells name both units, and locked→R3 kappa has an interval** | Omar: S3 should show slides and specimens in one cell; S2 is AUC 1.000 with 3 positive cores and no interval; the abstract needs a kappa CI | S3 sensitivity 22/22 slides (4/4 specimens, 0.40 to 1.00). S3 specificity 24/45 slides (8 specimens, 0.28 to 0.77). Kappa R3 − locked, 10,000 paired draws: PANDA val +0.235 (0.157 to 0.315); PANDA+ all 48 +0.148 (0.051 to 0.265); clean 30 +0.274 (0.107 to 0.446).
+
 ## 2026-12-12
 
 - **10:20 PST** | **Direct locked ep14 → R3, plus the ep57 LoRA-weight check** | Omar: the paper model vs its matched original-mask model, without adding the two stepwise intervals; call ep57→locked training configuration; ISUP for all four models; benign tissue fractions; G5 counts instead of the S2 AUC interval | AGGC paired wF1, all six intervals above 0 (Test +0.067 / +0.091 / +0.058, Train +0.061 / +0.089 / +0.061). SICAP cancer +0.037 (0.000 to 0.071); false cancer +0.7 pp and the interval includes 0. PANDA+ slide mean +0.035 (all 48) and +0.040 (clean 30). ep57 `lora_B` is not zero (24 tensors, max abs 0.106): the resume at epoch 37 trained it; epochs 1–36 did not. Note: `outputs/SCORECARD/PAPER_DECISIONS.md`. ep57 PANDA val ISUP is **7043005** on L40S. The other three models are already in the ISUP table.
